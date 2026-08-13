@@ -2215,7 +2215,8 @@
             }
         }
 
-        async function sendSchedulesToController() {
+
+        async function sendSchedulesToController() {
             if (!isConnected || !bleScheduleChar) {
                 showToast('먼저 제어기에 연결해주세요.', 'error');
                 return;
