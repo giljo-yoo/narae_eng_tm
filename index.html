@@ -5,6 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light only">
     <meta name="theme-color" content="#fdfbf5">
+
+    <!-- PWA: 홈 화면에 아이콘으로 추가해서 앱처럼 실행하기 위한 설정 -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="조명타이머">
     <title>조명 스케줄러 (위치기반 일출·일몰 및 보상 시각 표기)</title>
     <style>
         html {
@@ -2264,6 +2272,15 @@
         }
         window.addEventListener('pagehide', disconnectBleForUnload);
         window.addEventListener('beforeunload', disconnectBleForUnload);
+
+        // PWA 설치(홈 화면 추가) 조건을 만족시키기 위한 서비스워커 등록
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch((err) => {
+                    console.warn('서비스워커 등록 실패(설치 기능만 영향, 앱 동작에는 지장 없음):', err);
+                });
+            });
+        }
 
         window.onload = function() {
             setConnectionUI('disconnected');
