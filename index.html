@@ -3,8 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light only">
+    <meta name="theme-color" content="#fdfbf5">
     <title>조명 스케줄러 (위치기반 일출·일몰 및 보상 시각 표기)</title>
     <style>
+        html {
+            color-scheme: light only; /* 크롬 자동 다크 테마가 색상을 반전/보정하지 않도록 명시 */
+        }
         * {
             box-sizing: border-box;
             margin: 0;
@@ -1517,7 +1522,7 @@
         const BLE_PIN_CHAR_UUID = '0000ffe6-0000-1000-8000-00805f9b34fb'; // BLE 레벨 PIN 인증용
         const BLE_DEVICE_NAME_CHAR_UUID = '0000ffe7-0000-1000-8000-00805f9b34fb'; // 기기 이름(BLE 광고 이름) 변경용
         // 펌웨어와 동일한 고정 접두사/최대 접미사 길이 (config.h의 DEVICE_NAME_FIXED_PREFIX / MAX_DEVICE_SUFFIX_LEN 참고)
-        const BLE_DEVICE_NAME_PREFIX = 'NARAE_TIMER';
+        const BLE_DEVICE_NAME_PREFIX = 'NARAE_TIMER_';
         const BLE_DEVICE_NAME_MAX_SUFFIX_LEN = 10;
 
         let bleDevice = null;
@@ -2215,8 +2220,7 @@
             }
         }
 
-
-        async function sendSchedulesToController() {
+        async function sendSchedulesToController() {
             if (!isConnected || !bleScheduleChar) {
                 showToast('먼저 제어기에 연결해주세요.', 'error');
                 return;
